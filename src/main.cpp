@@ -1,5 +1,6 @@
 // Owner: Docs/UX
 #include <iostream>
+#include <iomanip>
 
 #include "expense_array.h"
 #include "action_stack.h"
@@ -31,6 +32,9 @@ static void handlePeriodSum(const ExpenseArray& expenses) {
         dayB = tmp;
     }
     printExpensesInPeriod(expenses, dayA, dayB);
+    double periodSum = getPeriodSumRecursive(expenses, dayA, dayB, 0);
+    std::cout << "Сума за період (дні " << dayA << "-" << dayB << "): "
+              << std::fixed << std::setprecision(2) << periodSum << "\n";
 }
 
 int main() {
