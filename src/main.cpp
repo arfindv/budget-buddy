@@ -7,7 +7,6 @@
 #include "analytics.h"
 #include "features.h"
 
-// static обмежує видимість функції цим файлом, щоб уникнути конфліктів імен
 static void printMenu() {
     std::cout << "\n=== Budget Buddy ===\n"
               << "1. Додати витрату (по полях)\n"
@@ -23,20 +22,29 @@ static void printMenu() {
               << "0. Вихід\n";
 }
 
-int main() {
-    // Наш динамічний масив для зберігання всіх витрат
-    ExpenseArray expenses;
-    // Наш стек історії для скасування останньої дії (п.10)
-    ActionStack history;
+static void handlePeriodSum(const ExpenseArray& expenses) {
+    int dayA = readInt("Початковий день (1-31): ", 1, 31);
+    int dayB = readInt("Кінцевий день (1-31): ", 1, 31);
+    if (dayA > dayB) {
+        int tmp = dayA;
+        dayA = dayB;
+        dayB = tmp;
+    }
+    printExpensesInPeriod(expenses, dayA, dayB);
+}
 
-    // Нескінченний цикл меню: працює, доки користувач не обере 0
+int main() {
+    ExpenseArray expenses;
+    initExpenses(expenses);
+
+    ActionStack history;
+    initStack(history);
+
     while (true) {
         printMenu();
 
-        // Безпечно зчитуємо число від 0 до 10 через функцію Core
         int choice = readInt("Оберіть пункт (0-10): ", 0, 10);
 
-        // Виконуємо дію залежно від обраного номера
         switch (choice) {
             case 1:
                 addManual(expenses, history);
@@ -48,7 +56,7 @@ int main() {
                 showTable(expenses);
                 break;
             case 4:
-                showCategoryStats(expenses);
+                printCategorySummary(expenses);
                 break;
             case 5:
                 searchExpenses(expenses);
@@ -60,7 +68,7 @@ int main() {
                 checkBudget(expenses);
                 break;
             case 8:
-                showPeriodTotal(expenses);
+                handlePeriodSum(expenses);
                 break;
             case 9:
                 deleteExpense(expenses, history);
@@ -69,8 +77,10 @@ int main() {
                 undoLast(expenses, history);
                 break;
             case 0:
+                freeExpenses(expenses);
+                freeStack(history);
                 std::cout << "До побачення!\n";
-                return 0; // Успішне завершення програми
+                return 0;
             default:
                 break;
         }
