@@ -1,17 +1,15 @@
 // Owner: Docs/UX
 #pragma once
-#include <string>
-#include "expense.h"
+
 #include "expense_array.h"
 #include "action_stack.h"
 
-// Є в src/, але ще не оголошені в жодному заголовку:
-bool addExpense(ExpenseArray& list, ActionStack& history, const Expense& exp);  // expense_array.cpp
-bool undoLastAction(ExpenseArray& list, ActionStack& history);                  // undo.cpp
-
-// Ще не написані:
-bool parseExpenseLine(const std::string& line, Expense& outExp, std::string& errorMsg);  // parser.cpp
-void printAllExpenses(const ExpenseArray& list);                                          // display.cpp
-void printMaxExpense(const ExpenseArray& list);                                           // display.cpp
-void searchByNote(const ExpenseArray& list, const std::string& query);                   // search.cpp
-bool deleteExpenseByNumber(ExpenseArray& list, ActionStack& history, int number);        // delete.cpp
+// Оголошення функцій пунктів меню (реалізація кожної — у власному .cpp файлі команди)
+void addManual(ExpenseArray& arr, ActionStack& history);      // п.1 Core (add_manual.cpp)
+void addFromLine(ExpenseArray& arr, ActionStack& history);    // п.2 Parser (parser.cpp)
+void showTable(const ExpenseArray& arr);                      // п.3 Presenter (display.cpp)
+void searchExpenses(const ExpenseArray& arr);                 // п.5 Docs/UX (search.cpp)
+void showLargest(const ExpenseArray& arr);                    // п.6 Presenter (display.cpp)
+void checkBudget(const ExpenseArray& arr);                    // п.7 QA Lead (budget.cpp)
+void deleteExpense(ExpenseArray& arr, ActionStack& history);  // п.9 QA Lead (delete.cpp)
+void undoLast(ExpenseArray& arr, ActionStack& history);       // п.10 Data Structures (undo.cpp)
