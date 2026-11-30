@@ -78,7 +78,8 @@ int main() {
                 deleteExpense(expenses, history);
                 break;
             case 10:
-                undoLastAction(expenses, history);
+                if (undoLastAction(expenses, history)){cout << "Останню дію скасовано." << endl;}
+                else{cout << "Немає дій для скасування." << endl;}
                 break;
             case 0:
                 freeExpenses(expenses);
