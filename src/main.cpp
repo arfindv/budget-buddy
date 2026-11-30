@@ -78,7 +78,7 @@ int main() {
                 deleteExpense(expenses, history);
                 break;
             case 10:
-                undoLast(expenses, history);
+                undoLastAction(expenses, history);
                 break;
             case 0:
                 freeExpenses(expenses);
