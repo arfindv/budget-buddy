@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8BITS — Budget Buddy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ХЕДЕР: лише логотип (ліворуч) і кнопка = / X (праворуч) -->
+<header class="hdr"><div class="pg">
+  <a class="logo" href="#home" aria-label="Home">8BITS</a>
+  <a class="tog t-open" href="#menu" aria-label="Open menu"><span class="bars"><span></span><span></span></span></a>
+  <a class="tog t-close" href="#home" aria-label="Close menu"><span class="x">X</span></a>
+</div></header>
+
+<!-- МЕНЮ-ОВЕРЛЕЙ -->
+<div id="menu" class="ov"><div class="pg"><div class="wrap">
+  <div class="otop"><div><i class="sq"></i><span class="px8 mint">8BITS // MENU</span></div><a class="btn xbtn" href="#home" aria-label="Close menu">X</a></div>
+  <nav class="nav">
+    <a href="#home"><span><b>[00]</b>HOME</span><small>Dashboard Overview</small></a>
+    <a href="#add"><span><b>[01]</b>ДОДАТИ ВИТРАТУ</span><small>Add Expense (Fields)</small></a>
+    <a class="k" href="#line"><span><b>[02]</b>ДОДАТИ ВИТРАТУ ОДНИМ РЯДКОМ</span><small>One-Line Parser</small></a>
+    <a href="#table"><span><b>[03]</b>ПОКАЗАТИ ВСІ ВИТРАТИ</span><small>All Expenses Table</small></a>
+    <a href="#stats"><span><b>[04]</b>СТАТИСТИКА ЗА КАТЕГОРІЯМИ</span><small>Category Summary (%)</small></a>
+    <a href="#search"><span><b>[05]</b>ПОШУК</span><small>Search Expenses</small></a>
+    <a class="k" href="#max"><span><b>[06]</b>НАЙБІЛЬША ВИТРАТА</span><small>Largest Expense</small></a>
+    <a href="#budget"><span><b>[07]</b>БЮДЖЕТ</span><small>Monthly Limit Check</small></a>
+    <a href="#period"><span><b>[08]</b>СУМА ЗА ПЕРІОД</span><small>Recursive Period Sum</small></a>
+    <a class="k" href="#delete"><span><b>[09]</b>ВИДАЛИТИ ВИТРАТУ</span><small>Delete by Number</small></a>
+    <a class="k" href="#undo"><span><b>[10]</b>СКАСУВАТИ ОСТАННЮ ДІЮ</span><small>Undo ActionStack</small></a>
+    <a href="#ai"><span><b>[11]</b>ШІ-АСИСТЕНТ</span><small>Бонус (Українською)</small></a>
+  </nav>
+</div></div></div>
+
+<main class="pg"><div class="wrap">
+
+<!-- 00 HOME -->
+<section id="home" class="view s8">
+  <div class="panel p-mint hero">
+    <div>
+      <div class="eyebrow">8BITS // BUDGET BUDDY SYSTEM</div>
+      <h1>EXPENSE COMMAND DECK</h1>
+      <p>Track single-month expenses (days 1-31) across FOOD, TRANSPORT, STUDY, FUN, and OTHER with live ActionStack undo and AI assistant.</p>
+    </div>
+    <div class="acts"><a class="btn b-mint" href="#add">+ ADD EXPENSE</a><a class="btn b-pink" href="#line">ADD ONE-LINE EXPENSE</a></div>
+  </div>
+  <div class="g4">
+    <div class="panel kpi"><div class="t">Total Spent</div><div class="v mint">189.89</div><div class="d">Current month sum</div></div>
+    <div class="panel kpi"><div class="t">Expense Count</div><div class="v">5</div><div class="d">Records in ExpenseArray</div></div>
+    <div class="panel kpi"><div class="t">Largest Expense</div><div class="v pink">68.40</div><div class="d">Weekly supermarket groceries</div></div>
+    <div class="panel kpi"><div class="t">Stack Depth</div><div class="v">2</div><div class="d">Undoable ActionStack ops</div></div>
+  </div>
+  <div class="s4">
+    <div class="sec"><h2>ALL 11 MODULES</h2><span>Select a module to launch</span></div>
+    <div class="g3">
+      <a class="panel mc" href="#add"><div><div class="n mint">MODULE 01</div><div class="l">ADD EXPENSE (FIELDS)</div><div class="d">add_manual.cpp</div></div><span class="ar">→</span></a>
+      <a class="panel mc" href="#line"><div><div class="n pink">MODULE 02</div><div class="l">ONE-LINE PARSER</div><div class="d">parser.cpp</div></div><span class="ar">→</span></a>
+      <a class="panel mc" href="#table"><div><div class="n mint">MODULE 03</div><div class="l">ALL EXPENSES TABLE</div><div class="d">display.cpp</div></div><span class="ar">→</span></a>
+      <a class="panel mc" href="#stats"><div><div class="n mint">MODULE 04</div><div class="l">CATEGORY SUMMARY (%)</div><div class="d">analytics.cpp</div></div><span class="ar">→</span></a>
+      <a class="panel mc" href="#search"><div><div class="n mint">MODULE 05</div><div class="l">SEARCH EXPENSES</div><div class="d">search.cpp</div></div><span class="ar">→</span></a>
+      <a class="panel mc" href="#max"><div><div class="n pink">MODULE 06</div><div class="l">LARGEST EXPENSE</div><div class="d">display.cpp</div></div><span class="ar">→</span></a>
+      <a class="panel mc" href="#budget"><div><div class="n mint">MODULE 07</div><div class="l">MONTHLY LIMIT CHECK</div><div class="d">budget.cpp</div></div><span class="ar">→</span></a>
+      <a class="panel mc" href="#period"><div><div class="n mint">MODULE 08</div><div class="l">RECURSIVE PERIOD SUM</div><div class="d">analytics.cpp</div></div><span class="ar">→</span></a>
+      <a class="panel mc" href="#delete"><div><div class="n pink">MODULE 09</div><div class="l">DELETE BY NUMBER</div><div class="d">delete.cpp</div></div><span class="ar">→</span></a>
+      <a class="panel mc" href="#undo"><div><div class="n pink">MODULE 10</div><div class="l">UNDO ACTIONSTACK</div><div class="d">undo.cpp</div></div><span class="ar">→</span></a>
+      <a class="panel mc" href="#ai"><div><div class="n mint">MODULE 11</div><div class="l">ШІ-АСИСТЕНТ</div><div class="d">Україномовний ШІ-помічник</div></div><span class="ar">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 01 ДОДАТИ ВИТРАТУ (ПО ПОЛЯХ) -->
+<section id="add" class="view panel pad s">
+  <div class="head"><div><span class="mod">MODULE 01 // add_manual.cpp</span><h2>1. ADD EXPENSE (BY FIELDS)</h2></div><a class="back" href="#home">← Back to HOME</a></div>
+  <form class="s5" action="#add" method="get" novalidate>
+    <div class="row2">
+      <div><label class="lbl" for="m-day">DAY OF MONTH (1-31) *</label><input class="inp" id="m-day" name="day" type="number" min="1" max="31" step="1" placeholder="12"></div>
+      <div><label class="lbl" for="m-cat">CATEGORY *</label>
+        <select class="inp" id="m-cat" name="category"><option>FOOD</option><option>TRANSPORT</option><option>STUDY</option><option>FUN</option><option>OTHER</option></select></div>
+    </div>
+    <div><label class="lbl" for="m-amount">AMOUNT (&gt; 0) *</label><input class="inp" id="m-amount" name="amount" type="number" min="0.01" step="0.01" placeholder="99.50"></div>
+    <div><label class="lbl" for="m-note">NOTE (LATIN / ASCII ONLY) *</label><input class="inp" id="m-note" name="note" type="text" placeholder="Pizza with friends">
+      <p class="note">Allowed: printable ASCII characters (Latin letters, digits, spaces, punctuation).</p></div>
+    <div class="acts"><button class="btn b-mint" type="submit">ADD EXPENSE</button><a class="btn b-ghost" href="#table">VIEW TABLE</a></div>
+  </form>
+</section>
+
+<!-- 02 ДОДАТИ ВИТРАТУ ОДНИМ РЯДКОМ -->
+<section id="line" class="view panel pad s">
+  <div class="head"><div><span class="mod pk">MODULE 02 // parser.cpp</span><h2>2. ADD EXPENSE IN ONE LINE</h2></div><a class="back" href="#home">← Back to HOME</a></div>
+  <div class="hint"><b>EXACT FORMAT: DAY CATEGORY AMOUNT NOTE</b>
+    <div>Categories: <em>FOOD, TRANSPORT, STUDY, FUN, OTHER</em> (case-insensitive)</div>
+    <div>Example: <i>12 FOOD 99.50 Pizza with friends</i></div></div>
+  <form class="s4" action="#line" method="get" novalidate>
+    <div><label class="lbl pk" for="l-line">EXPENSE LINE *</label><input class="inp pk" id="l-line" name="line" type="text" autocomplete="off" placeholder="12 FOOD 99.50 Pizza with friends"></div>
+    <div class="box ok"><b class="ok">✔ VALID EXPENSE LINE</b>
+      <div class="tok">
+        <div><span>DAY</span><strong>12</strong></div>
+        <div class="c-food"><span>CATEGORY</span><b class="tag">FOOD</b></div>
+        <div><span>AMOUNT</span><strong class="m">99.50</strong></div>
+        <div><span>NOTE</span><strong>Pizza with friends</strong></div>
+      </div></div>
+    <div class="fb err">Error: unknown category "dogs".</div>
+    <div class="acts"><button class="btn b-pink" type="submit">PARSE &amp; ADD</button><a class="chip" href="#line">Sample 1</a><a class="chip" href="#line">Sample 2</a></div>
+  </form>
+</section>
+
+<!-- 03 ПОКАЗАТИ ВСІ ВИТРАТИ -->
+<section id="table" class="view panel pad s">
+  <div class="head"><div><span class="mod">MODULE 03 // display.cpp</span><h2>3. SHOW ALL EXPENSES</h2></div>
+    <div class="acts"><a class="sm" href="#table">Reset Demo Data</a><a class="sm k" href="#confirm">Clear All</a></div></div>
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>Day</th><th>Category</th><th class="r">Amount</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td class="d">3</td><td><b class="tag c-food">FOOD</b></td><td class="a">14.50</td><td>Morning coffee and croissant</td></tr>
+      <tr><td class="n">2</td><td class="d">7</td><td><b class="tag c-transport">TRANSPORT</b></td><td class="a">22.00</td><td>Metro pass top up</td></tr>
+      <tr><td class="n">3</td><td class="d">12</td><td><b class="tag c-study">STUDY</b></td><td class="a">49.99</td><td>Algorithms textbook</td></tr>
+      <tr><td class="n">4</td><td class="d">18</td><td><b class="tag c-fun">FUN</b></td><td class="a">35.00</td><td>Indie game night with friends</td></tr>
+      <tr><td class="n">5</td><td class="d">24</td><td><b class="tag c-food">FOOD</b></td><td class="a">68.40</td><td>Weekly supermarket groceries</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="3" class="px">TOTAL (5 RECORDS)</td><td class="a">189.89</td><td></td></tr></tfoot>
+  </table></div>
+</section>
+
+<!-- 04 СТАТИСТИКА ЗА КАТЕГОРІЯМИ -->
+<section id="stats" class="view panel pad s">
+  <div class="head"><div><span class="mod">MODULE 04 // analytics.cpp</span><h2>4. CATEGORY STATISTICS (%)</h2></div><span class="tot-txt">TOTAL: 189.89</span></div>
+  <div class="s4">
+    <div class="stat c-food"><div class="srow"><span><b class="tag">FOOD</b></span><span>82.90</span><span>43.66%</span></div><div class="bar"><i style="width:43.66%"></i></div></div>
+    <div class="stat c-transport"><div class="srow"><span><b class="tag">TRANSPORT</b></span><span>22.00</span><span>11.59%</span></div><div class="bar"><i style="width:11.59%"></i></div></div>
+    <div class="stat c-study"><div class="srow"><span><b class="tag">STUDY</b></span><span>49.99</span><span>26.33%</span></div><div class="bar"><i style="width:26.33%"></i></div></div>
+    <div class="stat c-fun"><div class="srow"><span><b class="tag">FUN</b></span><span>35.00</span><span>18.43%</span></div><div class="bar"><i style="width:18.43%"></i></div></div>
+    <div class="stat c-other"><div class="srow"><span><b class="tag">OTHER</b></span><span>0.00</span><span>0.00%</span></div><div class="bar"><i style="width:0"></i></div></div>
+    <div class="stat sum"><div class="srow"><span class="px">TOTAL</span><span>189.89</span><span>100.00%</span></div></div>
+  </div>
+</section>
+
+<!-- 05 ПОШУК: за категорією -->
+<section id="search" class="view panel pad s">
+  <div class="head"><div><span class="mod">MODULE 05 // search.cpp</span><h2>5. SEARCH EXPENSES</h2></div></div>
+  <div class="tabs"><a class="tab on-m" href="#search">1. BY CATEGORY</a><a class="tab" href="#search2">2. BY DESCRIPTION</a></div>
+  <div class="cats"><a class="opt on" href="#search">1. FOOD</a><a class="opt" href="#search">2. TRANSPORT</a><a class="opt" href="#search">3. STUDY</a><a class="opt" href="#search">4. FUN</a><a class="opt" href="#search">5. OTHER</a></div>
+  <p class="note mint">Found expenses: 2</p>
+  <div class="tw"><table>
+    <thead><tr><th>Day</th><th>Category</th><th class="r">Amount</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td class="d">3</td><td><b class="tag c-food">FOOD</b></td><td class="a">14.50</td><td>Morning coffee and croissant</td></tr>
+      <tr><td class="d">24</td><td><b class="tag c-food">FOOD</b></td><td class="a">68.40</td><td>Weekly supermarket groceries</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 05 ПОШУК: за описом -->
+<section id="search2" class="view panel pad s">
+  <div class="head"><div><span class="mod">MODULE 05 // search.cpp</span><h2>5. SEARCH EXPENSES</h2></div></div>
+  <div class="tabs"><a class="tab" href="#search">1. BY CATEGORY</a><a class="tab on-p" href="#search2">2. BY DESCRIPTION</a></div>
+  <form action="#search2" method="get"><label class="lbl pk" for="s-q">SEARCH TEXT IN NOTE (CASE-INSENSITIVE)</label>
+    <input class="inp pk" id="s-q" name="q" type="text" value="COFFEE" placeholder="e.g. coffee, metro, pizza..."></form>
+  <p class="note mint">Found expenses: 1</p>
+  <div class="tw"><table>
+    <thead><tr><th>Day</th><th>Category</th><th class="r">Amount</th><th>Note</th></tr></thead>
+    <tbody><tr><td class="d">3</td><td><b class="tag c-food">FOOD</b></td><td class="a">14.50</td><td>Morning coffee and croissant</td></tr></tbody>
+  </table></div>
+</section>
+
+<!-- 06 НАЙБІЛЬША ВИТРАТА -->
+<section id="max" class="view panel pad s">
+  <div class="head"><div><span class="mod pk">MODULE 06 // display.cpp</span><h2>6. LARGEST EXPENSE</h2></div><a class="back" href="#home">← Back to HOME</a></div>
+  <div class="panel p-pink pad s4">
+    <div class="lbl pk">LARGEST EXPENSE</div>
+    <div class="big-num">68.40</div>
+    <div class="tok">
+      <div><span>DAY</span><strong>24</strong></div>
+      <div class="c-food"><span>CATEGORY</span><b class="tag">FOOD</b></div>
+      <div><span>NOTE</span><strong>Weekly supermarket groceries</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 БЮДЖЕТ -->
+<section id="budget" class="view panel pad s">
+  <div class="head"><div><span class="mod">MODULE 07 // budget.cpp</span><h2>7. MONTHLY BUDGET</h2></div><a class="back" href="#home">← Back to HOME</a></div>
+  <form class="row3" action="#budget" method="get" novalidate>
+    <div><label class="lbl" for="b-limit">MONTHLY LIMIT (&gt; 0)</label><input class="inp" id="b-limit" name="limit" type="number" min="0.01" step="0.01" value="500"></div>
+    <button class="btn b-mint" type="submit">CHECK BUDGET</button>
+  </form>
+  <div class="box ok s4">
+    <div class="kv"><div><span>Monthly budget:</span><strong>500.00</strong></div><div><span>Total spent:</span><strong class="m">189.89</strong></div></div>
+    <div><div class="line"><span>Utilization</span><b class="mint">38%</b></div><div class="bar big"><i style="width:38%"></i></div></div>
+    <div class="fb ok"><b>Within budget, remaining: 310.11</b></div>
+  </div>
+</section>
+
+<!-- 08 СУМА ЗА ПЕРІОД (РЕКУРСІЯ) -->
+<section id="period" class="view panel pad s">
+  <div class="head"><div><span class="mod">MODULE 08 // analytics.cpp (RECURSIVE)</span><h2>8. SUM FOR PERIOD (RECURSION)</h2></div></div>
+  <form class="row3" action="#period" method="get">
+    <div><label class="lbl" for="p-a">START DAY (1-31)</label><input class="inp" id="p-a" name="a" type="number" min="1" max="31" value="3" required></div>
+    <div><label class="lbl" for="p-b">END DAY (1-31)</label><input class="inp" id="p-b" name="b" type="number" min="1" max="31" value="12" required></div>
+    <button class="btn b-mint" type="submit">CALCULATE</button>
+  </form>
+  <div class="panel p-mint pr"><div>Sum for period (days <strong>3-12</strong>):</div><div class="v">86.49</div></div>
+  <div class="tw"><table>
+    <thead><tr><th>Day</th><th>Category</th><th class="r">Amount</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td class="d">3</td><td><b class="tag c-food">FOOD</b></td><td class="a">14.50</td><td>Morning coffee and croissant</td></tr>
+      <tr><td class="d">7</td><td><b class="tag c-transport">TRANSPORT</b></td><td class="a">22.00</td><td>Metro pass top up</td></tr>
+      <tr><td class="d">12</td><td><b class="tag c-study">STUDY</b></td><td class="a">49.99</td><td>Algorithms textbook</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 09 ВИДАЛИТИ ВИТРАТУ -->
+<section id="delete" class="view panel pad s">
+  <div class="head"><div><span class="mod pk">MODULE 09 // delete.cpp</span><h2>9. DELETE EXPENSE</h2></div><a class="sm" href="#undo">UNDO STACK (2)</a></div>
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>Day</th><th>Category</th><th class="r">Amount</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td class="d">3</td><td><b class="tag c-food">FOOD</b></td><td class="a">14.50</td><td>Morning coffee and croissant</td></tr>
+      <tr><td class="n">2</td><td class="d">7</td><td><b class="tag c-transport">TRANSPORT</b></td><td class="a">22.00</td><td>Metro pass top up</td></tr>
+      <tr><td class="n">3</td><td class="d">12</td><td><b class="tag c-study">STUDY</b></td><td class="a">49.99</td><td>Algorithms textbook</td></tr>
+      <tr><td class="n">4</td><td class="d">18</td><td><b class="tag c-fun">FUN</b></td><td class="a">35.00</td><td>Indie game night with friends</td></tr>
+      <tr><td class="n">5</td><td class="d">24</td><td><b class="tag c-food">FOOD</b></td><td class="a">68.40</td><td>Weekly supermarket groceries</td></tr>
+    </tbody>
+  </table></div>
+  <form class="row3" action="#delete" method="get" novalidate>
+    <div><label class="lbl pk" for="d-num">EXPENSE NUMBER (0 = CANCEL)</label><input class="inp pk" id="d-num" name="num" type="number" min="0" max="5" value="0"></div>
+    <button class="btn b-pink" type="submit">DELETE</button>
+  </form>
+</section>
+
+<!-- 10 СКАСУВАТИ ОСТАННЮ ДІЮ -->
+<section id="undo" class="view panel pad s">
+  <div class="head"><div><span class="mod pk">MODULE 10 // undo.cpp</span><h2>10. UNDO LAST ACTION</h2></div><span class="tot-txt pink">STACK DEPTH: 2</span></div>
+  <div class="hint"><b>LIFO: the last action is undone first</b>
+    <div>Add → <em>removeExpenseAt(index)</em> · Delete → <em>insertExpenseAt(index, expense)</em></div></div>
+  <div class="tw"><table>
+    <thead><tr><th>Top</th><th>Type</th><th>Expense</th><th class="r">Index</th></tr></thead>
+    <tbody>
+      <tr><td class="n">▶</td><td class="pink b">ADD</td><td>24 FOOD 68.40 Weekly supermarket groceries</td><td class="a">4</td></tr>
+      <tr><td class="n"></td><td class="pink b">ADD</td><td>18 FUN 35.00 Indie game night with friends</td><td class="a">3</td></tr>
+    </tbody>
+  </table></div>
+  <div class="acts"><a class="btn b-pink" href="#undo">UNDO LAST ACTION</a><a class="btn b-ghost" href="#table">VIEW TABLE</a></div>
+</section>
+
+<!-- 11 ШІ-АСИСТЕНТ: питання про витрати -->
+<section id="ai" class="view panel pad s">
+  <div class="head"><div><span class="mod">MODULE 11 // ai_assistant.cpp</span><h2>11. ШІ-АСИСТЕНТ (БОНУС)</h2></div><a class="back" href="#home">← Back to HOME</a></div>
+  <div class="tabs"><a class="tab m on-m" href="#ai">1. Запитати ШІ про мої витрати</a><a class="tab m" href="#ai2">2. Додати витрату вільним текстом</a></div>
+  <div class="chips"><a class="chip" href="#ai">На що я витрачаю найбільше?</a><a class="chip k" href="#ai">Який тиждень був найдорожчим?</a><a class="chip" href="#ai">Яка загальна сума витрат?</a></div>
+  <form class="acts" action="#ai" method="get"><input class="inp" style="flex:1;min-width:220px" name="question" type="text" placeholder="Ваше питання про витрати..." aria-label="Ваше питання про витрати"><button class="btn b-mint mn" type="submit">ЗАПИТАТИ ШІ</button></form>
+  <div class="panel p-mint ans">
+    <div class="line"><span>=== Відповідь ШІ ===</span><span class="mut">Gemini AI</span></div>
+    <p>Найбільше ви витрачаєте на їжу (FOOD): 82.90, це близько 43.66% усіх витрат.</p>
+  </div>
+</section>
+
+<!-- 11 ШІ-АСИСТЕНТ: розумний парсер -->
+<section id="ai2" class="view panel pad s">
+  <div class="head"><div><span class="mod">MODULE 11 // ai_assistant.cpp</span><h2>11. ШІ-АСИСТЕНТ (БОНУС)</h2></div><a class="back" href="#home">← Back to HOME</a></div>
+  <div class="tabs"><a class="tab m" href="#ai">1. Запитати ШІ про мої витрати</a><a class="tab m on-p" href="#ai2">2. Додати витрату вільним текстом</a></div>
+  <div class="hint"><b>Опишіть витрату своїми словами (будь-якою мовою, вкажіть число місяця):</b>
+    <div>Приклад: <i>12-го числа піца з друзями 99,5 грн</i></div></div>
+  <form class="acts" action="#ai2" method="get"><input class="inp pk" style="flex:1;min-width:220px" name="text" type="text" placeholder="12-го числа піца з друзями 99,5 грн" aria-label="Опис витрати"><button class="btn b-pink mn" type="submit">РОЗПІЗНАТИ</button></form>
+  <div class="fb err">ШІ не зміг розпізнати витрату (потрібні число місяця 1-31, сума й опис).</div>
+  <div class="panel p-mint pad s4">
+    <div class="mono"><b class="mint">Розпізнано:</b> 12 FOOD 99.50 Pizza with friends</div>
+    <div class="acts"><a class="btn b-mint mn" href="#table">Так, додати</a><a class="btn b-ghost mn" href="#ai2">Ні, скасувати</a></div>
+  </div>
+</section>
+
+</div></main>
+
+<!-- МОДАЛЬНЕ ВІКНО ПІДТВЕРДЖЕННЯ (відкривається через #confirm) -->
+<div id="confirm" class="modal"><div class="panel p-pink s4">
+  <div class="mh"><h3>CONFIRM ACTION</h3><a href="#table" aria-label="Close">X</a></div>
+  <p>Delete ALL expenses and clear the ActionStack?</p>
+  <div class="end"><a class="btn b-ghost" href="#table">CANCEL</a><a class="btn b-pink" href="#table">CONFIRM</a></div>
+</div></div>
+
+</body>
+</html>
