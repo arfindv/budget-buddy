@@ -82,6 +82,9 @@ int main() {
                 if (undoLastAction(expenses, history)){cout << "Останню дію скасовано." << endl;}
                 else{cout << "Немає дій для скасування." << endl;}
                 break;
+            case 11:
+                aiAssistantMenu(expenses, history);
+                break;
             case 0:
                 freeExpenses(expenses);
                 freeStack(history);
