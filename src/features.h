@@ -13,3 +13,4 @@ void showLargest(const ExpenseArray& arr);                    // п.6 Team Lead 
 void checkBudget(const ExpenseArray& arr);                    // п.7 QA Lead (budget.cpp)
 void deleteExpense(ExpenseArray& arr, ActionStack& history);  // п.9 QA Lead (delete.cpp)
 bool undoLastAction(ExpenseArray& arr, ActionStack& history);       // п.10 Data Structures (undo.cpp)
+void aiAssistantMenu(ExpenseArray& arr, ActionStack& history);     // п.11 Data Structures (ai_assistant.cpp)
